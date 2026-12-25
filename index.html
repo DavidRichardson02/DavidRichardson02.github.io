@@ -70,7 +70,7 @@
             </div>
             <div>
               <dt>Verification</dt>
-              <dd>Focused benches, Vivado flows, telemetry replay, bench instrumentation</dd>
+              <dd>Vivado 2026.1 restoration, timing diagnosis, telemetry-contract review</dd>
             </div>
           </dl>
           <div class="signal-strip" aria-label="Primary tools">
@@ -85,7 +85,7 @@
         <div><strong>3</strong><span>FPGA platforms</span></div>
         <div><strong>RTL</strong><span>Deterministic, reviewable design</span></div>
         <div><strong>CDC</strong><span>Explicit domain boundaries</span></div>
-        <div><strong>HIL</strong><span>Instrumentation-first verification</span></div>
+        <div><strong>AD3</strong><span>Bench measurement and capture planning</span></div>
       </div>
     </section>
 
@@ -103,19 +103,19 @@
           <article class="project-card project-card-primary">
             <div class="project-topline">
               <span class="project-index">01</span>
-              <span class="status-badge status-active">Active development</span>
+              <span class="status-badge status-integration">Timing debug · candidate scoped</span>
             </div>
             <p class="project-kicker">Basys 3 · Verilog · VGA · I²C/SPI/UART</p>
             <h3>CaelumFusion Flight Control System</h3>
             <p>A Basys 3 avionics instrumentation stack built around deterministic sensor snapshots, explicit provenance and freshness, CDC-safe publication, VGA diagnostic surfaces, and host-visible evidence.</p>
             <ul class="project-points">
-              <li>Board-facing integration through <code>caelumfusion_top_vga</code>.</li>
-              <li>Raw and derived telemetry banks carry validity, status, sequence, age, and source information.</li>
-              <li>Includes fixed-point estimator and apogee-authority policy RTL, focused benches, black-box frame packing, and scripted Vivado flows.</li>
+              <li>Shared I²C, SPI, GPIO, and UART producers publish source-tagged snapshots for evidence aggregation.</li>
+              <li>Explicit SYS-to-PIX snapshot CDC feeds frame-stable VGA HUD, compass, and science views.</li>
+              <li>Fixed-point vertical-state estimation and safety-gated airbrake policy remain observable engineering functions, not flight-proven control.</li>
             </ul>
             <div class="evidence-note">
-              <strong>Present evidence boundary</strong>
-              <span>Integrated source, project metadata, targeted testbenches, and release checklists are present. Fresh matching-version synthesis, implementation, timing closure, and complete hardware signoff remain explicit gates.</span>
+              <strong>Recorded implementation result · 2 Dec 2026</strong>
+              <span>A local Basys 3 candidate reached routed implementation in Vivado 2026.1 but failed setup timing: WNS −4.215 ns, TNS −840.233 ns, and 936 failing endpoints. This result applies to that candidate only; it does not establish timing closure for later source edits or board operation.</span>
             </div>
             <div class="card-links">
               <a href="https://github.com/DavidRichardson02/CaelumFusion_Flight_System" target="_blank" rel="noopener noreferrer">Open repository</a>
@@ -126,16 +126,20 @@
           <article class="project-card">
             <div class="project-topline">
               <span class="project-index">02</span>
-              <span class="status-badge status-active">Canonical analysis package</span>
+              <span class="status-badge status-integration">Schema recovery review</span>
             </div>
             <p class="project-kicker">MATLAB · Telemetry · Estimator replay</p>
             <h3>Offline Flight Analysis Dashboard</h3>
             <p>The offline counterpart to the flight-control stack: import, schema normalization, estimator replay, engineering dashboards, and firmware-to-analysis contract validation for captured SD and serial telemetry.</p>
             <ul class="project-points">
-              <li>Vertical-state replay with innovation, covariance, bias, beta, and gating diagnostics.</li>
-              <li>Integrated review surfaces for sensor health, uncertainty, GPS, trajectory, wind, mission phase, policy, and provenance.</li>
+              <li>Imports SD CSV and <code>HDR</code>/<code>TLM</code> serial logs, aligns ordered schemas, then cleans and replays telemetry.</li>
+              <li>Vertical and attitude replay expose innovation, covariance, bias, beta, gate decisions, and sensor provenance.</li>
               <li>A release entry point runs firmware alignment, replay, mission-profile, and live-import validation gates.</li>
             </ul>
+            <div class="evidence-note">
+              <strong>Contract boundary</strong>
+              <span>The legacy SD/serial profile has 79/76 fields; the recovered candidate is a separate 102/99-field profile. Static review has not established MATLAB runtime behavior or firmware/logger alignment.</span>
+            </div>
             <div class="card-links">
               <a href="https://github.com/DavidRichardson02/Offline_Flight_Analysis_Dashboard" target="_blank" rel="noopener noreferrer">Open repository</a>
               <a href="projects.html#offline-analysis">Read case study</a>
@@ -145,19 +149,19 @@
           <article class="project-card">
             <div class="project-topline">
               <span class="project-index">03</span>
-              <span class="status-badge status-integration">Phase 4 integration</span>
+              <span class="status-badge status-integration">Public Phase 4 baseline</span>
             </div>
             <p class="project-kicker">Nexys Video · HDMI · Camera · Sonar</p>
             <h3>AquaFusion Sonar Vision System</h3>
             <p>A multi-clock sonar and camera fusion HUD for the Nexys Video, combining Pcam 5C control, sonar publication, occupancy-map painting, frame-committed telemetry, HDMI composition, OLED output, and dedicated debug surfaces.</p>
             <ul class="project-points">
-              <li>Region-qualified HDMI composition replaces unsafe black-pixel transparency.</li>
-              <li>SYS-to-VID snapshot CDC and frame-boundary commits keep telemetry coherent on screen.</li>
+              <li>SYS, VID, and TMDS domains separate acquisition, frame rendering, and HDMI serialization.</li>
+              <li>Snapshot CDC and frame-boundary commits keep camera status and sonar telemetry coherent on screen.</li>
               <li>Isolated camera, sonar-map, UART, radar, painter, and status views support staged bring-up.</li>
             </ul>
             <div class="evidence-note">
-              <strong>Known limits</strong>
-              <span>The camera viewport is a raster clip rather than a scaler; Sonar 2 is tied off; bearing validity is not yet supplied by the live fusion path; CLS integration is currently commented out.</span>
+              <strong>Public source and local evidence</strong>
+              <span>The linked repository is the Phase 4 public baseline. Separate Phase 5 recovery records include 14 passing focused benches, while a synthesis-only timing report still fails setup timing; neither establishes board operation or timing closure.</span>
             </div>
             <div class="card-links">
               <a href="https://github.com/DavidRichardson02/AquaFusion_Sonar_Vision_System_Phase_4" target="_blank" rel="noopener noreferrer">Open repository</a>
