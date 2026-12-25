@@ -35,7 +35,7 @@
     <section class="case-hero">
       <div class="container case-hero-grid">
         <div>
-          <p class="eyebrow">Engineering case studies</p>
+            <p class="eyebrow">Engineering case studies · public and recovery records checked 24 Dec 2026</p>
           <h1>Architecture, evidence, and the next verification gate.</h1>
         </div>
         <p>These notes focus on what each system is intended to do, what has been implemented in the public repository, what evidence exists, and what remains before a stronger validation claim is justified.</p>
@@ -67,7 +67,7 @@
         <article class="case-study" id="caelumfusion">
           <header class="case-title">
             <div>
-              <span class="status-badge status-active">Active development</span>
+              <span class="status-badge status-integration">Timing debug · candidate scoped</span>
               <p class="project-kicker">Basys 3 · Artix-7 · Verilog · VGA</p>
               <h3>CaelumFusion Flight Control System</h3>
             </div>
@@ -76,23 +76,31 @@
 
           <p class="case-intro">CaelumFusion is an FPGA-side avionics instrumentation environment rather than a claim of flight-ready autonomy. Its core concern is the trustworthy movement of evidence: from physical or synthetic producers, through typed snapshot contracts and domain crossings, into diagnostic visualization, logging, and policy observability.</p>
 
+          <div class="flow-rail" aria-label="CaelumFusion evidence path">
+            <div><strong>Acquire</strong><span>Shared I²C/SPI, GPIO, UART bridge, bench, and fault-injection sources.</span></div>
+            <div><strong>Qualify</strong><span>Snapshots retain payload, validity, status, sequence, age, and source flags.</span></div>
+            <div><strong>Aggregate</strong><span><code>sensor_extension_hub</code> feeds policy, page selection, and a black-box frame packer.</span></div>
+            <div><strong>Observe</strong><span>Toggle/snapshot CDC feeds frame-stable 640×480 VGA HUD, compass, and science pages.</span></div>
+          </div>
+
           <div class="case-grid">
             <section>
               <h4>System architecture</h4>
               <ul>
                 <li><code>caelumfusion_top_vga</code> owns the Basys 3 board interface and integration boundary.</li>
-                <li>I²C, SPI, GPIO, and UART producers publish payload, timestamp, sequence, validity, status, age, and source provenance.</li>
-                <li>SYS-domain visualization state crosses into the pixel domain through coherent toggle/snapshot CDC before frame-stable VGA rendering.</li>
-                <li>Extension evidence includes range, dual-magnetometer comparison, power, fault injection, guarded navigation/wind fields, and a versioned black-box stream.</li>
+                <li><code>rocket_i2c_suite_top</code>, <code>rocket_spi_suite_top</code>, GPIO capture, the range UART bridge, MAG1 bench source, and fault injector feed the top-level evidence path.</li>
+                <li>Raw and derived snapshot banks retain payload, timestamp, sequence, validity, status, age, and source provenance; stale or missing data remains visible.</li>
+                <li>Basys 3 buttons and switches select sensor gates and diagnostic views; compile-time <code>USE_*</code> parameters control hardware inclusion.</li>
+                <li>Range, dual-magnetometer comparison, power, and guarded navigation/wind fields feed the extension hub and versioned black-box frame packer.</li>
               </ul>
             </section>
             <section>
               <h4>Estimator and authority work</h4>
               <ul>
                 <li>A fixed-point altitude/vertical-speed Kalman core and focused testbench are present.</li>
-                <li>Apogee-authority policy RTL is integrated into the visualization model as deterministic policy evidence.</li>
-                <li>Phase and safety-gate observability are separated from the final command owner.</li>
-                <li>The present policy remains an engineering model, not a calibrated aerodynamic controller.</li>
+                <li>The CaelumSufflamen policy-gate stage was merged into public main in July 2026 and exposes deterministic command intent and safety gates. <a href="https://github.com/DavidRichardson02/CaelumFusion_Flight_System/pull/1" target="_blank" rel="noopener noreferrer">Review the merged integration</a>.</li>
+                <li>Fresh estimator data, runtime enable, software arm, and upstream phase/safety permission gate the bounded, slew-limited airbrake intent; failed gates force the servo output to idle.</li>
+                <li>Policy constants remain an engineering model, not a calibrated aerodynamic controller.</li>
               </ul>
             </section>
             <section class="evidence-panel">
@@ -100,16 +108,19 @@
               <ul>
                 <li>Hand-authored RTL, XDC, Vivado project metadata, focused testbenches, Tcl flows, host decoders, and release checklists.</li>
                 <li>Targeted benches cover sensor-suite behavior, MAG1, PMON1, extension metadata, fault injection, render selection, science-page pixels, and UART bridge handling.</li>
+                <li>The linked public main snapshot is the <a href="https://github.com/DavidRichardson02/CaelumFusion_Flight_System/commit/6b8ae5c8bc058df66d1f696d0e875d90ad0a7b55" target="_blank" rel="noopener noreferrer">11 Jul 2026 revision</a>; the later local timing record is candidate-scoped.</li>
                 <li>Generated runs and bitstreams are intentionally excluded from source control.</li>
+                <li>A local Basys 3 candidate reached routed implementation in Vivado 2026.1 on 2 Dec 2026. Its setup WNS was −4.215 ns, TNS was −840.233 ns, and 936 setup endpoints failed.</li>
               </ul>
             </section>
             <section class="next-panel">
-              <h4>Next verification gate</h4>
+              <h4>Timing result and next gate</h4>
+              <p>The routed report records a timing failure for one local candidate. It does not certify later edits or the public main snapshot.</p>
               <ul>
-                <li>Normalize the Vivado-version boundary around the project metadata.</li>
-                <li>Run fresh-library simulations and archive commit-specific PASS evidence.</li>
-                <li>Complete synthesis, implementation, DRC, CDC review, and timing closure in the selected tool version.</li>
-                <li>Finish external-UART and board-level sensor/display capture evidence before flight-style signoff.</li>
+                <li>Pin RTL, XDC, defines, and generated-IP inputs by revision before retesting.</li>
+                <li>Run fresh-library simulations and archive PASS evidence for that exact revision.</li>
+                <li>Repeat synthesis and implementation in Vivado 2026.1, then complete DRC, CDC review, and positive setup/hold timing.</li>
+                <li>Capture external-UART and board-level sensor/display evidence before making hardware signoff claims.</li>
               </ul>
             </section>
           </div>
@@ -118,7 +129,7 @@
         <article class="case-study" id="offline-analysis">
           <header class="case-title">
             <div>
-              <span class="status-badge status-active">Canonical V3 / V4 surface</span>
+              <span class="status-badge status-integration">Legacy + recovery profiles</span>
               <p class="project-kicker">MATLAB · Firmware contracts · Replay</p>
               <h3>Offline Flight Analysis Dashboard</h3>
             </div>
@@ -127,13 +138,20 @@
 
           <p class="case-intro">The dashboard closes the loop between embedded telemetry and engineering review. It imports SD or serial logs, normalizes changing firmware schemas, reconstructs estimator behavior, and exposes uncertainty, freshness, causality, provenance, policy, and mission context without collapsing them into a single polished trajectory.</p>
 
+          <div class="flow-rail" aria-label="Dashboard analysis workflow">
+            <div><strong>Ingest</strong><span>SD CSV, captured <code>HDR</code>/<code>TLM</code>, or bounded live serial data.</span></div>
+            <div><strong>Normalize</strong><span>Preserve field order, align the selected firmware contract, clean data, and detect events.</span></div>
+            <div><strong>Replay</strong><span>Run vertical/attitude estimation and optional GPS, trajectory, wind, and mission analyses.</span></div>
+            <div><strong>Review</strong><span>Compare uncertainty, sensor health, gates, provenance, policy, and timeline dashboards.</span></div>
+          </div>
+
           <div class="case-grid case-grid-three">
             <section>
               <h4>Data contract</h4>
               <ul>
-                <li>Strict and recovery-oriented import paths for SD CSV and firmware <code>HDR</code>/<code>TLM</code> serial captures.</li>
-                <li>Schema checks retain field order and separate firmware control targets from the IREC mission target.</li>
-                <li>Representative fixtures remain tracked; regenerated exports and local captures remain ignored.</li>
+                <li>Strict and recovery-oriented import paths preserve ordered SD CSV and firmware <code>HDR</code>/<code>TLM</code> serial contracts.</li>
+                <li>The legacy profile contains 79 SD fields and 76 serial fields; the recovered candidate is a separate 102/99-field profile.</li>
+                <li>The recovered profile is selected explicitly by its restoration entry point and does not replace the legacy contract.</li>
               </ul>
             </section>
             <section>
@@ -146,7 +164,7 @@
             </section>
             <section class="next-panel">
               <h4>Release gate</h4>
-              <p><code>validate_caelum_release</code> runs firmware/dashboard alignment, vertical-replay, IREC mission-profile, and live-telemetry-import checks, reporting an overall pass and throwing on a required-gate failure.</p>
+              <p><code>validate_caelum_release</code> provides firmware/dashboard alignment, vertical-replay, IREC mission-profile, and live-telemetry-import gates. MISS_HIT syntax analysis covered nine MATLAB files, but MATLAB and firmware were not executed; the matching logger/telemetry implementation remains unresolved. The gate's presence is not a runtime pass.</p>
             </section>
           </div>
         </article>
@@ -154,20 +172,20 @@
         <article class="case-study" id="aquafusion">
           <header class="case-title">
             <div>
-              <span class="status-badge status-integration">Phase 4 integration</span>
+              <span class="status-badge status-integration">Public Phase 4 · local Phase 5 diagnostics</span>
               <p class="project-kicker">Nexys Video · Pcam 5C · Sonar · HDMI</p>
               <h3>AquaFusion Sonar Vision System</h3>
             </div>
             <a class="button button-secondary" href="https://github.com/DavidRichardson02/AquaFusion_Sonar_Vision_System_Phase_4" target="_blank" rel="noopener noreferrer">Open repository</a>
           </header>
 
-          <p class="case-intro">AquaFusion combines camera, sonar, occupancy-map, telemetry, and debug surfaces across SYS, VID, and TMDS domains. The current Phase 4 work concentrates on reliable composition and observability: a visible panel should establish which portion of the path is alive even when upstream data is absent.</p>
+          <p class="case-intro">AquaFusion combines camera, sonar, occupancy-map, telemetry, and debug surfaces across SYS, VID, and TMDS domains. The linked repository is the public Phase 4 baseline. Separate local Phase 5 recovery records provide later, candidate-scoped evidence and are not part of that public snapshot.</p>
 
           <div class="flow-rail" aria-label="AquaFusion data flow">
-            <div><strong>SYS producers</strong><span>Camera control, sonar UART/PWM, status</span></div>
-            <div><strong>Snapshot CDC</strong><span>Stable multi-bit publication into VID</span></div>
-            <div><strong>Frame commit</strong><span>User-visible state changes at boundaries</span></div>
-            <div><strong>Composition</strong><span>Geometry-qualified camera, map, radar, UART, debug</span></div>
+            <div><strong>SYS producers</strong><span>Camera control/status, sonar UART/PWM parsing, filters, and map writes.</span></div>
+            <div><strong>Snapshot CDC</strong><span>Stable multi-bit status and telemetry publication into VID.</span></div>
+            <div><strong>Frame commit</strong><span>View selection and visible state update at video boundaries.</span></div>
+            <div><strong>Composition</strong><span>Region-qualified camera, map, radar, UART, debug, then TMDS scanout.</span></div>
           </div>
 
           <div class="case-grid">
@@ -186,17 +204,18 @@
               <ul>
                 <li>Sonar 1 can publish raw or filtered range evidence with watchdog, age, status, and rich telemetry.</li>
                 <li>The occupancy painter writes a dual-clock map consumed by a VID-domain renderer and region-qualified compositor.</li>
+                <li>The camera path separates SCCB initialization, pixel/frame synchronization, and status publication; full-screen and bounded-viewport views expose boot, waiting, ready, and failure states.</li>
                 <li>Camera and sonar state are independently visible through diagnostic modes, lowering bring-up ambiguity.</li>
                 <li>OLED telemetry remains a separate SYS-domain output rather than an HDMI dependency.</li>
               </ul>
             </section>
             <section class="evidence-panel">
               <h4>Implemented boundary</h4>
-              <p>Repository source establishes the top-level integration, subsystem modules, view controls, CDC structure, map path, and staged bring-up sequence.</p>
+              <p>The public Phase 4 source establishes the top-level integration, subsystem modules, view controls, CDC structure, map path, and staged bring-up sequence. On 2 Dec 2026, local Phase 5 recovery evidence recorded 14 passing focused simulations. A separate live-system synthesis report remained synthesis-only and showed setup WNS of −18.292 ns, TNS of −8263.583 ns, and 821 failing endpoints. The restored <code>pcam_csi2_rx_ss</code> IP also synthesized successfully as an out-of-context block; that result does not validate the full camera hierarchy or board operation.</p>
             </section>
             <section class="next-panel">
               <h4>Known limits / next gate</h4>
-              <p>Sonar 2 remains disabled; live bearing validity is not yet supplied; the HUD viewport does not scale; CLS is commented out. Elaboration, simulation, implementation/timing, and bench evidence must remain separately reported.</p>
+              <p>For the public Phase 4 snapshot, Sonar 2 remains disabled, live bearing validity is not yet supplied, the HUD viewport does not scale, and CLS is commented out. The separate Phase 5 work has not demonstrated camera or board operation. Keep elaboration, simulation, synthesis, implementation/timing, and bench evidence separately reported.</p>
             </section>
           </div>
         </article>
@@ -213,11 +232,17 @@
                 <h3>FPGA Signal Control System</h3>
               </div>
             </header>
-            <p class="case-intro">A hardware-only spatial mapping and temperature-control lab built as a single-clock design. Clock enables pace slow functions while sensing, control, graphics, and telemetry remain synchronous to the 100 MHz board clock.</p>
+            <p class="case-intro">A hardware-only spatial-mapping and temperature-control laboratory on the Nexys A7. All RTL runs from the 100 MHz board clock; clock enables pace slow behavior without creating extra clock domains or requiring a soft CPU.</p>
+            <div class="flow-rail" aria-label="Signal Control data path">
+              <div><strong>Sense</strong><span>ISL29501 I²C range, Q1.15 XADC temperature, conditioned PIR, and rotary angle.</span></div>
+              <div><strong>Decide</strong><span>Temperature, occupancy, and manual contributions feed a fan FSM with hysteresis.</span></div>
+              <div><strong>Render</strong><span>Range map, telemetry HUD, and frame-swapped 320×240 RGB444 graphics.</span></div>
+              <div><strong>Report</strong><span>2 Mbit/s UART packet with timestamp, state fields, and CRC-16 for MATLAB decoding.</span></div>
+            </div>
             <div class="case-grid case-grid-three">
-              <section><h4>Sensing</h4><p>ISL29501 ToF over I²C, XADC temperature in Q1.15, PIR conditioning, and rotary surveyor input.</p></section>
-              <section><h4>Control</h4><p>Temperature, occupancy, and manual fan contributions feed an FSM and PWM drive with hysteresis and visible source flags.</p></section>
-              <section><h4>Visualization</h4><p>640×480 VGA range plotting and HUD output, a double-buffered RGB444 viewport, and CRC-framed UART telemetry at 2 Mbit/s for MATLAB decoding.</p></section>
+              <section><h4>Sensing</h4><p>The ToF engine configures the ISL29501 and reads distance/status with IRQ and timeout handling. XADC temperature is sampled in Q1.15; PIR warm-up/hold conditioning and a rotary surveyor provide occupancy and sweep input.</p></section>
+              <section><h4>Control</h4><p>Temperature, PIR occupancy, and manual override contribute to the fan-control FSM. Hysteresis, PWM drive, ready/valid-style interfaces, and per-source flags keep the reason for actuation visible.</p></section>
+              <section><h4>Visualization</h4><p>A 640×480 VGA path plots range and sensor/control state. A double-buffered RGB444 viewport swaps at frame boundaries. UART frames carry a 0x55AA header and CRC-16 for MATLAB resynchronization and validation.</p></section>
             </div>
             <div class="card-links">
               <a href="https://github.com/DavidRichardson02/FPGA_Signal_Control_System" target="_blank" rel="noopener noreferrer">Open repository</a>
